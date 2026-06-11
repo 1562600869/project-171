@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid 三列等宽卡片布局 - 使用文档</title>
+  <style>
+    /* ========== 文档页面样式 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      background: #f8f9fa;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: #1a1a2e;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin: 2rem 0 0.8rem;
+      color: #16213e;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.3rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    code {
+      background: #edf2f7;
+      padding: 0.15em 0.4em;
+      border-radius: 3px;
+      font-size: 0.9em;
+      color: #e53e3e;
+    }
+
+    pre {
+      background: #1a1a2e;
+      color: #e2e8f0;
+      padding: 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    .note {
+      background: #ebf8ff;
+      border-left: 4px solid #3182ce;
+      padding: 0.8rem 1rem;
+      margin: 1rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 0.6rem 1rem;
+      text-align: left;
+    }
+
+    th {
+      background: #edf2f7;
+      font-weight: 600;
+    }
+
+    /* ========== 卡片布局核心样式 ========== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    /* 平板端断点：屏幕宽度 <= 768px 时变为两列 */
+    @media (max-width: 768px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* 手机端断点：屏幕宽度 <= 480px 时变为单列（可选） */
+    @media (max-width: 480px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #2d3748;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #718096;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CSS Grid 三列等宽卡片布局</h1>
+  <p>本文档介绍如何使用 CSS Grid 实现三列等宽的卡片布局，以及在平板设备上切换为两列的响应式断点设置。</p>
+
+  <h2>1. 基本用法</h2>
+  <p>使用 <code>grid-template-columns: repeat(3, 1fr)</code> 创建三列等宽布局：</p>
+
+  <pre><code>.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}</code></pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th>属性</th>
+        <th>值</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>display</code></td>
+        <td><code>grid</code></td>
+        <td>启用 Grid 布局</td>
+      </tr>
+      <tr>
+        <td><code>grid-template-columns</code></td>
+        <td><code>repeat(3, 1fr)</code></td>
+        <td>创建 3 列，每列占等份可用空间（<code>1fr</code> = 1 等份）</td>
+      </tr>
+      <tr>
+        <td><code>gap</code></td>
+        <td><code>1rem</code></td>
+        <td>列与行之间的间距</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <strong>repeat(3, 1fr) 详解：</strong>
+    <code>repeat()</code> 函数接收两个参数——重复次数和轨道尺寸。<code>1fr</code> 表示将剩余空间平均分为一等份。<code>repeat(3, 1fr)</code> 等价于 <code>1fr 1fr 1fr</code>，即三列各占容器宽度的 1/3。
+  </div>
+
+  <h2>2. 响应式断点设置</h2>
+  <p>使用 <code>@media</code> 媒体查询，在屏幕宽度 &le; 768px（平板端）时自动切换为两列：</p>
+
+  <pre><code>/* 默认：三列 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* 平板端（<= 768px）：两列 */
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}</code></pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th>断点</th>
+        <th>屏幕宽度</th>
+        <th>列数</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>桌面端（默认）</td>
+        <td>&gt; 768px</td>
+        <td>3 列</td>
+      </tr>
+      <tr>
+        <td>平板端</td>
+        <td>&le; 768px</td>
+        <td>2 列</td>
+      </tr>
+      <tr>
+        <td>手机端（可选）</td>
+        <td>&le; 480px</td>
+        <td>1 列</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. 完整 HTML 结构</h2>
+  <pre><code>&lt;div class="card-grid"&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;卡片标题&lt;/h3&gt;
+    &lt;p&gt;卡片内容描述文字&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;卡片标题&lt;/h3&gt;
+    &lt;p&gt;卡片内容描述文字&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;!-- 更多卡片... --&gt;
+&lt;/div&gt;</code></pre>
+
+  <h2>4. 实时效果预览</h2>
+  <p>以下为实际渲染的卡片布局（缩小浏览器窗口可查看响应式效果）：</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>卡片 1</h3>
+      <p>这是第一张卡片的内容，展示了三列等宽的基本效果。</p>
+    </div>
+    <div class="card">
+      <h3>卡片 2</h3>
+      <p>每张卡片占据相同宽度，由 1fr 单位自动分配。</p>
+    </div>
+    <div class="card">
+      <h3>卡片 3</h3>
+      <p>缩小窗口宽度至 768px 以下，布局会自动变为两列。</p>
+    </div>
+    <div class="card">
+      <h3>卡片 4</h3>
+      <p>Grid 布局会自动将多余的卡片换行排列到下一行。</p>
+    </div>
+    <div class="card">
+      <h3>卡片 5</h3>
+      <p>gap 属性同时控制行间距和列间距，保持视觉一致。</p>
+    </div>
+    <div class="card">
+      <h3>卡片 6</h3>
+      <p>可以根据实际需求增加任意数量的卡片。</p>
+    </div>
+  </div>
+
+  <h2>5. 常见问题</h2>
+  <p><strong>Q: 如何调整列间距？</strong></p>
+  <p>修改 <code>gap</code> 值即可。也可使用 <code>column-gap</code> 和 <code>row-gap</code> 分别设置水平和垂直间距。</p>
+
+  <p><strong>Q: 如何让卡片等高？</strong></p>
+  <p>Grid 布局中同一行的子项默认等高（<code>align-items: stretch</code>），无需额外设置。</p>
+
+  <p><strong>Q: 768px 断点是否可以调整？</strong></p>
+  <p>可以。768px 是常见的平板端断点值，可根据项目设计稿调整为其他数值（如 1024px 或 600px）。</p>
+
+</body>
+</html>
