@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid 三列卡片布局 — 使用文档</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 文档页面专有样式 */
+    .doc-header {
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    .doc-header h1 {
+      font-size: 1.75rem;
+      color: #1a1a2e;
+    }
+    .doc-header p {
+      margin-top: 0.5rem;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .doc-section {
+      max-width: 1200px;
+      margin: 0 auto 2.5rem;
+    }
+    .doc-section h2 {
+      font-size: 1.25rem;
+      color: #1a1a2e;
+      margin-bottom: 1rem;
+      padding-left: 0.75rem;
+      border-left: 4px solid #1976d2;
+    }
+    .doc-section p {
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .code-block {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 1.25rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      margin: 1rem 0;
+    }
+    .code-block .comment { color: #6c7086; }
+    .code-block .keyword { color: #cba6f7; }
+    .code-block .value   { color: #a6e3a1; }
+    .code-block .prop    { color: #89b4fa; }
+    .code-block .selector{ color: #f9e2af; }
+
+    .demo-label {
+      display: inline-block;
+      background: #1976d2;
+      color: #fff;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .tip {
+      background: #fff8e1;
+      border-left: 4px solid #ffa000;
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .tip strong {
+      color: #e65100;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      border: 1px solid #e0e0e0;
+      text-align: left;
+    }
+    th {
+      background: #f0f4f8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 文档头部 ========== -->
+  <header class="doc-header">
+    <h1>CSS Grid 三列卡片布局</h1>
+    <p>使用 <code>grid-template-columns: repeat(3, 1fr)</code> 实现等宽三列，并通过媒体查询适配平板与手机。</p>
+  </header>
+
+  <!-- ========== 1. 核心概念 ========== -->
+  <section class="doc-section">
+    <h2>1. 核心概念</h2>
+    <p>
+      <code>grid-template-columns: repeat(3, 1fr)</code> 表示将容器在水平方向上划分为
+      <strong>3 等份</strong>，每份占可用空间的 <code>1fr</code>（fraction，分数单位）。
+      三列宽度始终相等，且会自动填满容器宽度。
+    </p>
+
+    <div class="code-block">
+<span class="selector">.card-grid</span> {
+  <span class="prop">display</span>: <span class="value">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="keyword">repeat</span>(<span class="value">3</span>, <span class="value">1fr</span>);  <span class="comment">/* 三列等宽 */</span>
+  <span class="prop">gap</span>: <span class="value">1.5rem</span>;                       <span class="comment">/* 列与行之间的间距 */</span>
+}
+    </div>
+
+    <div class="tip">
+      <strong>提示：</strong> <code>1fr</code> 与百分比不同 —— 它会在扣除 <code>gap</code>
+      之后，将剩余空间按比例分配。三列各 <code>1fr</code> 即各占三分之一，无需手动计算。
+    </div>
+  </section>
+
+  <!-- ========== 2. 平板端断点 ========== -->
+  <section class="doc-section">
+    <h2>2. 平板端响应式断点</h2>
+    <p>
+      当屏幕宽度缩小到 <strong>1024px 及以下</strong> 时，通过 <code>@media</code>
+      查询将列数从三列变为 <strong>两列</strong>，保证卡片在平板设备上的可读性。
+    </p>
+
+    <div class="code-block">
+<span class="comment">/* 平板端：≤1024px → 两列 */</span>
+<span class="keyword">@media</span> (<span class="prop">max-width</span>: <span class="value">1024px</span>) {
+  <span class="selector">.card-grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="keyword">repeat</span>(<span class="value">2</span>, <span class="value">1fr</span>);
+  }
+}
+
+<span class="comment">/* 手机端：≤600px → 单列 */</span>
+<span class="keyword">@media</span> (<span class="prop">max-width</span>: <span class="value">600px</span>) {
+  <span class="selector">.card-grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="value">1fr</span>;
+  }
+}
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>断点</th>
+          <th>屏幕宽度</th>
+          <th>列数</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>桌面端（默认）</td>
+          <td>&gt; 1024px</td>
+          <td>3 列</td>
+          <td><code>repeat(3, 1fr)</code></td>
+        </tr>
+        <tr>
+          <td>平板端</td>
+          <td>601px – 1024px</td>
+          <td>2 列</td>
+          <td><code>repeat(2, 1fr)</code></td>
+        </tr>
+        <tr>
+          <td>手机端</td>
+          <td>≤ 600px</td>
+          <td>1 列</td>
+          <td><code>1fr</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 3. HTML 结构 ========== -->
+  <section class="doc-section">
+    <h2>3. HTML 结构</h2>
+    <p>只需要一个 Grid 容器包裹若干卡片子元素即可，无需额外嵌套：</p>
+
+    <div class="code-block">
+&lt;<span class="keyword">div</span> <span class="prop">class</span>=<span class="value">"card-grid"</span>&gt;
+  &lt;<span class="keyword">div</span> <span class="prop">class</span>=<span class="value">"card"</span>&gt;...&lt;/<span class="keyword">div</span>&gt;
+  &lt;<span class="keyword">div</span> <span class="prop">class</span>=<span class="value">"card"</span>&gt;...&lt;/<span class="keyword">div</span>&gt;
+  &lt;<span class="keyword">div</span> <span class="prop">class</span>=<span class="value">"card"</span>&gt;...&lt;/<span class="keyword">div</span>&gt;
+  &lt;!-- 更多卡片... --&gt;
+&lt;/<span class="keyword">div</span>&gt;
+    </div>
+  </section>
+
+  <!-- ========== 4. 实时演示 ========== -->
+  <section class="doc-section">
+    <h2>4. 实时演示</h2>
+    <p>下方卡片使用与文档相同的 <code>.card-grid</code> 和 <code>.card</code> 类渲染。
+       缩放浏览器窗口即可观察断点变化。</p>
+    <span class="demo-label">▶ LIVE DEMO</span>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>卡片 1</h3>
+        <p>Grid 自动将子元素排入三列，每列等宽。</p>
+        <span class="tag">grid</span>
+      </div>
+      <div class="card">
+        <h3>卡片 2</h3>
+        <p>gap 属性同时控制行间距与列间距。</p>
+        <span class="tag">gap</span>
+      </div>
+      <div class="card">
+        <h3>卡片 3</h3>
+        <p>平板端（≤1024px）自动变为两列。</p>
+        <span class="tag">responsive</span>
+      </div>
+      <div class="card">
+        <h3>卡片 4</h3>
+        <p>手机端（≤600px）自动变为单列堆叠。</p>
+        <span class="tag">mobile</span>
+      </div>
+      <div class="card">
+        <h3>卡片 5</h3>
+        <p>无需 JavaScript，纯 CSS 即可完成响应式。</p>
+        <span class="tag">css-only</span>
+      </div>
+      <div class="card">
+        <h3>卡片 6</h3>
+        <p>1fr 是 fraction 单位，按比例分配剩余空间。</p>
+        <span class="tag">1fr</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. 常见问题 ========== -->
+  <section class="doc-section">
+    <h2>5. 常见问题</h2>
+
+    <p><strong>Q：为什么不用百分比（如 33.33%）？</strong></p>
+    <p>
+      百分比不会自动扣除 <code>gap</code>，需要手动计算；而 <code>1fr</code>
+      会在减去 <code>gap</code> 后再均分剩余空间，更加简洁可靠。
+    </p>
+
+    <p><strong>Q：卡片高度不一致怎么办？</strong></p>
+    <p>
+      Grid 默认让同一行中的卡片等高（<code>align-items: stretch</code>）。
+      如果希望卡片各自保持内容高度，可设置 <code>align-items: start</code>。
+    </p>
+
+    <p><strong>Q：断点值如何选择？</strong></p>
+    <p>
+      1024px 和 600px 是常见的参考值。建议根据实际卡片内容的最小可读宽度来调整，
+      而非固定套用。
+    </p>
+  </section>
+
+  <!-- ========== 页脚 ========== -->
+  <footer style="max-width:1200px; margin:2rem auto 0; text-align:center; color:#aaa; font-size:0.8rem; padding-bottom:2rem;">
+    CSS Grid 三列卡片布局 · 使用文档 · 2026
+  </footer>
+
+</body>
+</html>
